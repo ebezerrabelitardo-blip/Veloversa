@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- VELOVERSA 8.2 · arquivo único · se você abriu este arquivo e vê esta linha, ele é a versão 8.2 -->
+<!-- VELOVERSA 8.3 · arquivo único · se você abriu este arquivo e vê esta linha, ele é a versão 8.3 -->
 <html lang="pt-BR" data-theme="dark">
 <head>
 <script>window.__lastErr='';window.addEventListener('error',function(e){window.__lastErr=(e.message||'erro')+(e.lineno?' (linha '+e.lineno+')':'')});window.addEventListener('unhandledrejection',function(e){var r=e.reason;window.__lastErr=String((r&&r.message)||r||'erro')})</script>
 <meta charset="utf-8">
-<meta name="app-version" content="8.2">
+<meta name="app-version" content="8.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VELOVERSA</title>
 <style>
@@ -117,7 +117,7 @@ nav .cr{background:linear-gradient(135deg,var(--ac),#3d8bff);box-shadow:0 6px 18
 <input type="file" id="fcv" accept="image/*" hidden>
 <input type="file" id="cpf" multiple accept="image/*,video/*" hidden>
 <script>
-const VER='8.2';
+const VER='8.3';
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',plus:'M12 5v14M5 12h14',send:'M22 3L9.5 13.5M22 3l-7 18-5.5-7.5L2 10z',user:'M12 3a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7',heart:'M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z',cm:'M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6A8 8 0 1121 12z',bm:'M6 3h12v18l-6-4-6 4z',reel:'M4 4h16v16H4zM10 9l5 3-5 3z',x:'M5 5l14 14M19 5L5 19',menu:'M4 6h16M4 12h16M4 18h16',back:'M15 5l-7 7 7 7',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',feed:'M4 4h16v7H4zM4 14h16v6H4z',rep:'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3'};
 const ic=(n,f)=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
@@ -989,7 +989,7 @@ const setPage=()=>`<div><div class="hd"><button data-a="close" aria-label="Volta
 <div class="hd"><span>Segurança</span></div><button class="mr" data-a="chpw"><span>Alterar senha</span><i>›</i></button><button class="mr" data-a="outothers"><span>Sair de outros aparelhos</span><i>›</i></button>
 <div class="hd"><span>Acessibilidade</span></div><div style="padding:0 16px">${tg('dark',S.theme=='dark','Tema escuro')}${tg('calm',S.calm,'Animações reduzidas')}${tg('big',S.big,'Texto maior')}</div>
 <div class="hd"><span>Seus dados</span></div><button class="mr" data-a="expd"><span>Baixar meus dados</span><i>›</i></button><button class="mr" data-a="delacc" style="color:#ff5a6a"><span>Excluir minha conta</span><i>›</i></button>
-<div class="hd"><span>Mais</span></div><button class="mr" data-a="chkupd"><span>Verificar atualização</span><i>v${VER} ›</i></button><button class="mr" data-a="diag"><span>Diagnóstico do app · v${VER}</span><i>›</i></button><button class="mr" data-a="algo"><span>Seu algoritmo</span><i>›</i></button><button class="mr" data-a="out"><span>Sair da conta</span></button><p class="mu" style="text-align:center;margin-top:12px">VELOVERSA · versão ${VER}</p></div></div>`;
+<div class="hd"><span>Mais</span></div><button class="mr" data-a="chkupd"><span>Verificar atualização</span><i>v${VER} ›</i></button><button class="mr" data-a="diag"><span>Diagnóstico do app · v${VER}</span><i>›</i></button><button class="mr" data-a="srv"><span>Servidor do tablet</span><i>›</i></button><button class="mr" data-a="algo"><span>Seu algoritmo</span><i>›</i></button><button class="mr" data-a="out"><span>Sair da conta</span></button><p class="mu" style="text-align:center;margin-top:12px">VELOVERSA · versão ${VER}</p></div></div>`;
 A.set=()=>{shf=null;ovl(setPage)};
 A.chpw=()=>sheet(()=>`<h3>Alterar senha</h3><input id="pw1" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="pw2" type="password" placeholder="Repita a nova senha" autocomplete="new-password" style="margin-top:8px"><button class="bt" style="margin-top:12px" data-a="chpwgo">Salvar</button>`);
 A.chpwgo=async()=>{const a=$('#pw1').value,b=$('#pw2').value;if(a.length<8||pwScore(a)<3)return toast('Senha fraca: 8+ caracteres com maiúsculas, minúsculas e números');if(a!=b)return toast('As senhas não coincidem');
@@ -2423,7 +2423,7 @@ A.bndel=async()=>{bnSync();shf=null;draw();if(!ME||!S.me.bn)return;if(!confirm('
 
 /* Reels: aviso de versão e render */
 try{render()}catch(e){console.error(e)}
-setTimeout(()=>{try{toast('VELOVERSA v8.2 carregado')}catch(e){}},1200);
+setTimeout(()=>{try{toast('VELOVERSA v8.3 carregado')}catch(e){}},1200);
 
 </script>
 <script>
@@ -2914,6 +2914,45 @@ function showNovidades(){try{if(!ME||typeof sheet!='function')return;sheet(()=>`
 A.novok=()=>{shf=null;try{draw()}catch(e){}};
 {const ob=boot;boot=async s=>{await ob(s);try{if(localStorage.getItem('vvseen')!==VER){localStorage.setItem('vvseen',VER);setTimeout(showNovidades,1600)}}catch(e){}}}
 
+</script>
+<script>
+/* ===== VERSÃO 8.3 · Servidor do tablet (Termux) ===== */
+/* Endereço e token ficam salvos neste aparelho: quando o link do túnel mudar, é só trocar em Configurações › Mais › Servidor do tablet (sem editar o arquivo). */
+const SRV={get url(){try{return(localStorage.getItem('vvsrv_url')||'').replace(/\/+$/,'')}catch(e){return''}},get tok(){try{return localStorage.getItem('vvsrv_tok')||''}catch(e){return''}}};
+/* chama um mecanismo do servidor: srvCall('/m/saude') — devolve o JSON ou lança erro com mensagem clara */
+async function srvCall(path,opt){
+ const u=SRV.url;if(!u)throw new Error('endereço não configurado');
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+ try{
+  const o=Object.assign({},opt||{});o.headers=Object.assign({'x-token':SRV.tok},o.headers||{});o.signal=c.signal;
+  const r=await fetch(u+path,o);let j=null;try{j=await r.json()}catch(e){}
+  if(r.status==401)throw new Error('token incorreto');
+  if(r.status==404)throw new Error('mecanismo não encontrado');
+  if(!r.ok)throw new Error('erro '+r.status);
+  return j}
+ catch(e){
+  if(e&&e.name=='AbortError')throw new Error('o servidor demorou demais');
+  if(e instanceof TypeError)throw new Error('sem conexão (o servidor está ligado? o link mudou?)');
+  throw e}
+ finally{clearTimeout(t)}}
+window.srvCall=srvCall;
+const srvTempo=s=>{s=+s||0;return s<60?s+'s':s<3600?Math.round(s/60)+' min':(s/3600).toFixed(1)+' h'};
+async function srvTest(){try{const j=await srvCall('/m/saude');return{ok:true,d:'ligado há '+srvTempo(j&&j.uptime_s)+(j&&j.memoria_mb?' · '+j.memoria_mb+' MB':'')}}catch(e){return{ok:false,d:String((e&&e.message)||e)}}}
+A.srv=()=>sheet(()=>`<h3>Servidor do tablet</h3><p class="mu" style="font-size:.82rem;margin:6px 0 10px">Cole o link do túnel (começa com https://) e o token que você usou no Termux. Fica salvo só neste aparelho.</p><input id="srvu" placeholder="https://seu-link.trycloudflare.com" value="${esc(SRV.url)}" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="srvt" placeholder="Token" value="${esc(SRV.tok)}" style="margin-top:8px" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="bt" style="margin-top:12px" data-a="srvsave">Salvar e testar</button>`);
+A.srvsave=async()=>{
+ const u=($('#srvu').value||'').trim().replace(/\/+$/,''),t=($('#srvt').value||'').trim();
+ if(u&&!/^https:\/\//i.test(u))return toast('O endereço precisa começar com https://');
+ try{localStorage.setItem('vvsrv_url',u);localStorage.setItem('vvsrv_tok',t)}catch(e){}
+ shf=null;draw();
+ if(!u)return toast('Servidor removido');
+ toast('Testando o servidor…');
+ const r=await srvTest();toast(r.ok?'Servidor OK ✅ '+r.d:'Servidor fora do ar ❌ '+r.d)};
+/* aparece também em Configurações › Diagnóstico */
+{const o=diagRun;diagRun=async function(){const out=await o();
+ if(!SRV.url)out.push({n:'Servidor do tablet',ok:true,d:'não configurado (opcional) · Configurações › Mais › Servidor do tablet'});
+ else{const r=await srvTest();out.push({n:'Servidor do tablet',ok:r.ok,d:r.d})}
+ return out}}
+try{NOVID.unshift(['🖥️','Servidor do tablet','Em Configurações › Mais você liga o app ao servidor que roda no seu tablet (Termux) e testa se ele está no ar.'])}catch(e){}
 </script>
 <script>/* Rede de segurança: se após 10 s nada apareceu, mostra aviso em vez de tela branca */
 setTimeout(function(){try{var m=document.getElementById('main'),a=document.getElementById('au');if((!m||!m.innerHTML.trim())&&(!a||a.hidden||!a.innerHTML.trim())){try{localStorage.removeItem('vv1')}catch(e){}var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99998;background:#05060f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:16px system-ui;text-align:center;padding:24px';d.innerHTML='<b style="letter-spacing:.3em">VELOVERSA</b><span>Não foi possível carregar. Verifique a internet.</span><small style="opacity:.6;max-width:320px">'+String(window.__lastErr||'').replace(/[<>&]/g,'')+'</small><button style="background:#8b6bff;color:#fff;border:0;border-radius:12px;padding:10px 20px;font:inherit" onclick="location.href=location.pathname+\'?r=\'+Date.now()">Tentar de novo</button>';document.body.appendChild(d)}}catch(e){}},10000);</script>
