@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- VELOVERSA 8.2 · arquivo único · se você abriu este arquivo e vê esta linha, ele é a versão 8.2 -->
+<!-- VELOVERSA 8.5 · arquivo único · se você abriu este arquivo e vê esta linha, ele é a versão 8.5 -->
 <html lang="pt-BR" data-theme="dark">
 <head>
 <script>window.__lastErr='';window.addEventListener('error',function(e){window.__lastErr=(e.message||'erro')+(e.lineno?' (linha '+e.lineno+')':'')});window.addEventListener('unhandledrejection',function(e){var r=e.reason;window.__lastErr=String((r&&r.message)||r||'erro')})</script>
 <meta charset="utf-8">
-<meta name="app-version" content="8.2">
+<meta name="app-version" content="8.5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VELOVERSA</title>
 <style>
@@ -117,7 +117,7 @@ nav .cr{background:linear-gradient(135deg,var(--ac),#3d8bff);box-shadow:0 6px 18
 <input type="file" id="fcv" accept="image/*" hidden>
 <input type="file" id="cpf" multiple accept="image/*,video/*" hidden>
 <script>
-const VER='8.2';
+const VER='8.5';
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',plus:'M12 5v14M5 12h14',send:'M22 3L9.5 13.5M22 3l-7 18-5.5-7.5L2 10z',user:'M12 3a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7',heart:'M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z',cm:'M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6A8 8 0 1121 12z',bm:'M6 3h12v18l-6-4-6 4z',reel:'M4 4h16v16H4zM10 9l5 3-5 3z',x:'M5 5l14 14M19 5L5 19',menu:'M4 6h16M4 12h16M4 18h16',back:'M15 5l-7 7 7 7',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',feed:'M4 4h16v7H4zM4 14h16v6H4z',rep:'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3'};
 const ic=(n,f)=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
@@ -2423,7 +2423,7 @@ A.bndel=async()=>{bnSync();shf=null;draw();if(!ME||!S.me.bn)return;if(!confirm('
 
 /* Reels: aviso de versão e render */
 try{render()}catch(e){console.error(e)}
-setTimeout(()=>{try{toast('VELOVERSA v8.2 carregado')}catch(e){}},1200);
+setTimeout(()=>{try{toast('VELOVERSA v8.5 carregado')}catch(e){}},1200);
 
 </script>
 <script>
@@ -2909,10 +2909,246 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 @media(max-width:360px){#hd{gap:8px!important;padding-left:12px!important;padding-right:12px!important}#hd .logo{font-size:.88rem!important;letter-spacing:.12em!important;min-width:0;gap:6px}#hd .logo svg{width:22px;height:22px}#hd .ib{width:36px!important;height:36px!important}}
 .xnov{margin:6px 0 14px;padding:0;list-style:none}.xnov li{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;margin:7px 0;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);line-height:1.3;font-size:.9rem}
 .xnov li b{display:block;font-size:.95rem;margin-bottom:2px}.xnov li span.n{flex:none;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);font-size:1.05rem}`;document.head.appendChild(st)}
-const NOVID=[['🫧','Botões em vidro transparente','Menus, chat, editor de story e a barra de baixo, com o “+” no centro.'],['🎞️','Vídeos em qualquer aparelho','Vídeo em HEVC é convertido sozinho. Em Configurações › Conta há “Converter meus vídeos antigos”.'],['💬','Chat mais limpo','Emoji sozinho, sem balão. Fotos e vídeos sem moldura, no formato original.'],['🖼️','Story sem foto achatada','Foto inteira com fundo desfocado, zoom com dois dedos, girar e espelhar.'],['🔄','Atualização automática','O app avisa quando existe versão nova e atualiza com um toque.']];
+const NOVID=[['🧭','Barra de 5 botões','Início, Explorar, Reels, Caixa e Perfil. O “+” saiu da barra e continua no topo das telas.'],['📸','Nova tela de criar','Post, Story e Reel como no Instagram: galeria, câmera ao vivo, efeitos e gravação segurando o botão.'],['👥','Compartilhar com pessoas','Grade de pessoas com busca, mensagem opcional e atalhos: story, WhatsApp, compartilhar e copiar link.'],['✨','Sugestões para você','Carrossel no feed com seguidores em comum e botão Seguir de volta.']];
 function showNovidades(){try{if(!ME||typeof sheet!='function')return;sheet(()=>`<h3>Novidades · v${esc(VER)}</h3><ul class="xnov">${NOVID.map(([e,t,d])=>`<li><span class="n">${e}</span><div><b>${esc(t)}</b>${esc(d)}</div></li>`).join('')}</ul><button class="bt" data-a="novok">Entendi</button>`)}catch(e){}}
 A.novok=()=>{shf=null;try{draw()}catch(e){}};
 {const ob=boot;boot=async s=>{await ob(s);try{if(localStorage.getItem('vvseen')!==VER){localStorage.setItem('vvseen',VER);setTimeout(showNovidades,1600)}}catch(e){}}}
+
+</script>
+<script>
+/* ===== VERSÃO 8.5 · barra de 5 botões, compartilhar com pessoas, sugestões e nova tela de criar ===== */
+{const st=document.createElement('style');st.id='v85css';st.textContent=`/* ===== 8.5 · barra de 5 botões, compartilhar, sugestões e criar ===== */
+#app>nav{grid-template-columns:repeat(5,1fr)!important}
+.xsh{display:flex;flex-direction:column;min-height:58vh}
+.xshs{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.xsb{flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;height:46px;border-radius:23px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#c9d0ff}
+.xsb svg{width:19px;height:19px;flex:none}
+.xsb input{flex:1;background:none!important;border:0!important;padding:0!important;height:100%;color:#fff!important;font:inherit;min-width:0;box-shadow:none!important}
+.xsa{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;flex:none}
+.xsa svg{width:22px;height:22px}
+.xshg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;max-height:44vh;overflow-y:auto;padding:2px 0 8px;flex:1}
+.xp{display:flex;flex-direction:column;align-items:center;gap:7px;color:#fff;min-width:0}
+.xpa{position:relative;width:74px;height:74px;border-radius:50%;display:block}
+.xpa .av{width:100%!important;height:100%!important;font-size:1.5rem}
+.xpa .ck{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;display:none;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:.8rem;border:3px solid #10122e}
+.xp.on .xpa{outline:3px solid #fff;outline-offset:3px}
+.xp.on .xpa .ck{display:flex}
+.xpa .st{position:absolute;right:-6px;bottom:2px;font-style:normal;font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:10px;background:rgba(20,70,45,.9);color:#5cf0a5;border:2px solid #10122e}
+.xpa .on2{position:absolute;right:2px;bottom:2px;width:16px;height:16px;border-radius:50%;background:#3de27d;border:3px solid #10122e}
+.xp b{font-size:.78rem;font-weight:600;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xshe{grid-column:1/-1;text-align:center;color:#a9b1de;padding:24px 0}
+.xshf{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.xsac{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
+.xsac::-webkit-scrollbar{display:none}
+.xsac button{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;width:76px;color:#fff;font-size:.7rem;font-weight:600;text-align:center;line-height:1.15}
+.xsac button span{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.xsac button span svg{width:26px;height:26px}
+.xsend{display:flex;gap:10px;align-items:center}
+.xsend input{flex:1;min-width:0}
+.xsend button{flex:none;padding:0 22px;height:48px;border-radius:24px;color:#fff;font-weight:800;background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.xsg{margin:6px 0 12px}
+.xsgh{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px}
+.xsgh b{font-size:1rem}
+.xsgh span{display:flex;align-items:center;gap:8px}
+.xsgh span>button:first-child{color:#8fa0ff;font-weight:700;font-size:.9rem}
+.xsgr{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+.xsgr::-webkit-scrollbar{display:none}
+.xsc{position:relative;flex:none;width:176px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 14px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.xsx{position:absolute;right:10px;top:10px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#cfd6ff;border-radius:50%}
+.xsx svg{width:16px;height:16px}
+.xsav{width:96px;height:96px;border-radius:50%;display:block}
+.xsav .av{width:100%!important;height:100%!important;font-size:2rem}
+.xsc b{font-size:.92rem;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
+.xsm{display:flex;align-items:center;gap:6px;color:#a9b1de;font-size:.74rem;min-height:24px}
+.xsmv{display:flex}.xsmv .av{width:22px!important;height:22px!important;margin-left:-7px;border:2px solid #12142f;font-size:.6rem}.xsmv .av:first-child{margin-left:0}
+.xsf{width:100%;height:38px;border-radius:19px;margin-top:4px;color:#fff;font-weight:800;font-size:.85rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.xsf:active{transform:scale(.97)}
+.xsrow{display:flex;align-items:center;gap:12px;padding:8px 2px}
+.xsrow .xsrav{width:52px;height:52px;border-radius:50%;flex:none}.xsrow .xsrav .av{width:100%!important;height:100%!important}
+.xsrow div{flex:1;min-width:0}.xsrow b{display:block;font-size:.95rem}.xsrow small{color:#a9b1de}
+.xsrow .xsf{width:auto;padding:0 18px;margin:0}
+#xcr{position:fixed;inset:0;z-index:150;background:#05060f;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+#xcr[hidden]{display:none}
+.xch{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;min-height:64px}
+.xch b{font-size:1.05rem}
+.xcb{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);flex:none}
+.xcb svg{width:22px;height:22px}
+.xcn{padding:0 20px;height:44px;border-radius:22px;font-weight:800;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4)}
+.xcn.off{opacity:.4;pointer-events:none}
+.xcpv{margin:0 14px;border-radius:22px;overflow:hidden;background:#0b0d22;border:1px solid rgba(255,255,255,.12);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;flex:none;max-height:42vh}
+.xcpv img,.xcpv video{width:100%;height:100%;object-fit:cover}
+.xcem{display:flex;flex-direction:column;align-items:center;gap:8px;color:#a9b1de;font-size:.9rem}.xcem svg{width:34px;height:34px}
+.xcbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+.xcrec{display:flex;align-items:center;gap:6px;font-size:1.15rem;font-weight:800;color:#fff}.xcrec svg{width:18px;height:18px}
+.xcp{display:flex;align-items:center;gap:8px;padding:0 16px;height:40px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:700;font-size:.88rem}.xcp svg{width:18px;height:18px}
+.xcg{flex:1;overflow-y:auto;display:grid;gap:2px;padding:0 0 110px;grid-auto-rows:min-content;align-content:start}
+.xcg.c4{grid-template-columns:repeat(4,1fr)}.xcg.c3{grid-template-columns:repeat(3,1fr)}
+.xct{position:relative;aspect-ratio:1/1;overflow:hidden;background:#12142b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff}
+.xcg.c3 .xct{aspect-ratio:3/4}
+.xct svg{width:28px;height:28px}.xct small{font-size:.68rem;opacity:.8}
+.xct.cam,.xct.gal{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.xct img,.xct video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xct em{position:absolute;left:7px;bottom:6px;font-style:normal;font-weight:800;font-size:.8rem;text-shadow:0 1px 4px #000}
+.xct .xck{position:absolute;right:7px;top:7px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.8rem;font-weight:800}
+.xct.on .xck{background:#fff;color:#111}
+.xct.on::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.28);pointer-events:none}
+.xcmt{padding:22px 24px;text-align:center;color:#a9b1de;font-size:.88rem;line-height:1.4}
+.xcmodes{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;padding:7px;border-radius:28px;background:rgba(14,16,44,.55);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 14px 36px rgba(0,0,0,.5);z-index:6}
+.xcmodes button{padding:10px 18px;border-radius:22px;color:rgba(255,255,255,.62);font-weight:800;letter-spacing:.14em;font-size:.82rem}
+.xcmodes button.on{color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.xcam{position:absolute;inset:0;background:#000;overflow:hidden}
+.xcam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xcam video.mir{transform:scaleX(-1)}
+.xcerr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center;color:#cfd6ff;background:#05060f}
+.xcerr[hidden]{display:none}
+.xcerr button{padding:12px 24px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:800}
+.xct1{position:absolute;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;z-index:4}
+.xctm{padding:6px 14px;border-radius:14px;background:rgba(255,40,70,.85);font-weight:800;font-size:.85rem}
+.xctools{position:absolute;left:12px;top:calc(88px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:14px;z-index:4}
+.xctools button{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:.92rem;text-shadow:0 1px 6px #000}
+.xctools button span{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(14,16,44,.45);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.xctools button span svg{width:22px;height:22px}
+.xctools button.on span{background:rgba(255,255,255,.28)}
+.xcfx{position:absolute;left:0;right:0;bottom:calc(206px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;overflow-x:auto;padding:4px 16px;z-index:4;scrollbar-width:none}
+.xcfx::-webkit-scrollbar{display:none}
+.xcfx[hidden]{display:none}
+.xcfx button{flex:none;padding:9px 16px;border-radius:20px;background:rgba(14,16,44,.55);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:.8rem;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.xcfx button.on{background:rgba(255,255,255,.28);border-color:#fff}
+.xcshut{position:absolute;left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:4}
+.xcgl{width:50px;height:50px;border-radius:14px;border:2px solid #fff;overflow:hidden;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff}
+.xcgl img{width:100%;height:100%;object-fit:cover}.xcgl svg{width:24px;height:24px}
+.xcsb{position:relative;width:86px;height:86px;border-radius:50%;border:5px solid #fff;display:flex;align-items:center;justify-content:center;touch-action:none;background:transparent}
+.xcsb i{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.9);transition:all .15s}
+#xcr.rec .xcsb{border-color:#ff3b5c}
+#xcr.rec .xcsb i{width:34px;height:34px;border-radius:10px;background:#ff3b5c}
+.xcflip{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(14,16,44,.5);border:1px solid rgba(255,255,255,.25);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.xcflip svg{width:24px;height:24px}
+#sb .xsb input{background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important;height:100%;width:auto}
+#sb .xsb input:focus{box-shadow:none!important}
+`;document.head.appendChild(st)}
+/* A) barra: só Início, Explorar, Reels, Caixa e Perfil */
+{const nav=document.querySelector('#app>nav');if(nav){const c=nav.querySelector('.cr');if(c)c.remove();const n=nav.querySelector('[data-i="notif"]');if(n)n.remove()}}
+try{render()}catch(e){}
+/* B) compartilhar: grade de pessoas, mensagem opcional e atalhos */
+const SHS={id:null,q:'',sel:[],rem:[],note:''};
+const shName=k=>isG(k)?cname(k):k;
+function shPresence(k){if(isG(k))return '';const id=ID[k];if(!id)return '';if(typeof ONL!='undefined'&&ONL.has&&ONL.has(id))return '<i class="on2"></i>';const t=typeof LS!='undefined'&&LS[id];if(t){const m=Math.round((Date.now()-t)/6e4);if(m>=0&&m<60)return `<em class="st">${Math.max(1,m)}m</em>`;if(m>=60&&m<1440)return `<em class="st">${Math.round(m/60)}h</em>`}return ''}
+function shList(){const q=SHS.q.trim().toLowerCase(),seen=new Set(),out=[],add=k=>{if(!k||seen.has(k)||k==S.me.u)return;seen.add(k);out.push(k)};
+ chatKeys().filter(k=>!isReq(k)).forEach(add);Object.keys(S.fol).filter(u=>S.fol[u]).forEach(add);SHS.rem.forEach(add);
+ return(q?out.filter(k=>k.toLowerCase().includes(q)||shName(k).toLowerCase().includes(q)):out).slice(0,60)}
+const shTile=k=>`<button class="xp ${SHS.sel.includes(k)?'on':''}" data-a="shsel" data-i="${esc(k)}"><span class="xpa">${isG(k)?`<span class="av" style="width:74px;height:74px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1)">${ic('users')}</span>`:av(k,74)}<i class="ck">✓</i>${shPresence(k)}</span><b>${esc(shName(k))}</b></button>`;
+const shGridHtml=()=>{const L=shList();return L.length?L.map(shTile).join(''):`<div class="xshe">${SHS.q?'Ninguém encontrado':'Siga pessoas ou comece uma conversa para compartilhar'}</div>`};
+const shFootHtml=()=>SHS.sel.length?`<div class="xsend"><input id="shn" maxlength="300" placeholder="Escreva uma mensagem…" autocomplete="off" value="${esc(SHS.note||'')}"><button data-a="shgo">Enviar${SHS.sel.length>1?' · '+SHS.sel.length:''}</button></div>`:`<div class="xsac"><button data-a="shstory"><span>${ic('plus')}</span>Adicionar ao story</button><button data-a="shwa"><span>${ic('send')}</span>WhatsApp</button><button data-a="shnat"><span>${ic('fwd')}</span>Compartilhar no…</button><button data-a="shcopy"><span>${ic('link')}</span>Copiar link</button></div>`;
+const shHtml=()=>`<div class="xsh"><div class="xshs"><label class="xsb">${ic('search')}<input id="shq" placeholder="Pesquisar" autocomplete="off" value="${esc(SHS.q)}"></label><button class="xsa" data-a="newg" aria-label="Novo grupo">${ic('userplus')}</button></div><div class="xshg" id="shg">${shGridHtml()}</div><div class="xshf" id="shf">${shFootHtml()}</div></div>`;
+A.shr=id=>{const p=find(id);if(!p)return;SHS.id=id;SHS.q='';SHS.sel=[];SHS.rem=[];SHS.note='';sheet(()=>shHtml())};
+const shGridRefresh=()=>{const g=$('#shg');if(g)g.innerHTML=shGridHtml()};
+const shRefresh=()=>{shGridRefresh();const f=$('#shf');if(f)f.innerHTML=shFootHtml()};
+document.addEventListener('input',async e=>{const t=e.target;if(!t)return;
+ if(t.id=='shn'){SHS.note=t.value;return}
+ if(t.id!='shq')return;SHS.q=t.value;shGridRefresh();const q=SHS.q.trim();
+ if(q.length>=2&&sb&&ME){const key=q,{data}=await sb.from('profiles').select('id,username').ilike('username','%'+q.replace(/[%_,()]/g,'')+'%').neq('id',ME.id).limit(12);
+  if(SHS.q.trim()===key&&data&&data.length){data.forEach(r=>{ID[r.username]=r.id;UN[r.id]=r.username;if(!SHS.rem.includes(r.username))SHS.rem.push(r.username)});try{loadAvatars(data.map(r=>r.username))}catch(_){}shGridRefresh()}}});
+A.shsel=k=>{const i=SHS.sel.indexOf(k);if(i>=0)SHS.sel.splice(i,1);else SHS.sel.push(k);shRefresh()};
+A.shgo=async()=>{const p=find(SHS.id);if(!p||!p.oid)return toast('Esta publicação não pode ser enviada');const tx=(($('#shn')||{}).value||SHS.note||'').trim(),L=SHS.sel.slice();if(!L.length)return;let ok=0;
+ for(const k of L){try{if(await sendMsg(k,'[[post:'+p.oid+']]')){ok++;if(tx)await sendMsg(k,tx)}}catch(e){console.error(e)}}
+ shf=null;draw();toast(ok?(ok==1?'Enviado para '+shName(L[0]):'Enviado para '+ok+' pessoas'):'Não foi possível enviar')};
+A.shcopy=async()=>{const p=find(SHS.id);if(!p)return;const l=postLink(p);try{await navigator.clipboard.writeText(l);toast('Link copiado')}catch(e){try{const t=document.createElement('textarea');t.value=l;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Link copiado')}catch(_){toast('Não foi possível copiar')}}};
+A.shwa=()=>{const p=find(SHS.id);if(!p)return;window.open('https://wa.me/?text='+encodeURIComponent('Olha isso no VELOVERSA: '+postLink(p)),'_blank','noopener')};
+A.shnat=async()=>{const p=find(SHS.id);if(!p)return;if(navigator.share){try{await navigator.share({title:'VELOVERSA',text:'Olha isso no VELOVERSA',url:postLink(p)})}catch(e){}}else A.shcopy()};
+A.shstory=async()=>{const p=find(SHS.id);if(!p)return;const u=p.img||p.vid||(p.pm&&p.pm[0]&&p.pm[0].url);if(!u||!/^https?:/.test(u))return toast('Esta publicação não pode ir para o story');shf=null;draw();toast('Abrindo…');
+ try{const b=await(await fetch(u)).blob();sgInputs();await sgOpenEditor([new File([b],'post.'+(/video/.test(b.type)?'mp4':'jpg'),{type:b.type||'image/jpeg'})])}catch(e){console.error(e);toast('Não foi possível abrir no story')}};
+/* C) "Sugestões para você" no feed */
+const SUG={list:[],loaded:0,dis:new Set((()=>{try{return JSON.parse(localStorage.getItem('vvsugd')||'[]')}catch(e){return[]}})())};
+async function loadSug(force){if(!sb||!ME||(SUG.loaded&&!force))return;SUG.loaded=1;try{
+ const me=ME.id,[fr,pr]=await Promise.all([sb.from('follows').select('follower,following,status').or('follower.eq.'+me+',following.eq.'+me).limit(500),sb.from('profiles').select('id,username,name').neq('id',me).limit(60)]);
+ if(pr.error||!pr.data)return;const rows=fr.data||[],mine=new Set(rows.filter(r=>r.follower==me).map(r=>r.following)),back=new Set(rows.filter(r=>r.following==me&&r.status=='ok').map(r=>r.follower));
+ const cand=pr.data.filter(p=>!mine.has(p.id)&&!(typeof BL!='undefined'&&BL.has&&BL.has(p.username)));if(!cand.length){SUG.list=[];return}
+ let mut={};try{const ids=cand.map(c=>c.id),m2=await sb.from('follows').select('follower,following').in('following',ids).in('follower',[...mine]).eq('status','ok');(m2.data||[]).forEach(r=>{(mut[r.following]=mut[r.following]||[]).push(r.follower)})}catch(e){}
+ cand.forEach(c=>{ID[c.username]=c.id;UN[c.id]=c.username});
+ SUG.list=cand.map(c=>{const m=(mut[c.id]||[]).map(i=>UN[i]).filter(Boolean);return{u:c.username,name:c.name,id:c.id,back:back.has(c.id),mut:m.slice(0,3),n:(mut[c.id]||[]).length}}).sort((a,b)=>(b.back-a.back)||(b.n-a.n)||String(a.name||a.u).localeCompare(String(b.name||b.u))).slice(0,20);
+ try{await loadAvatars(SUG.list.map(x=>x.u).concat(...SUG.list.map(x=>x.mut)))}catch(e){}}catch(e){console.error(e)}
+ try{R()}catch(e){}}
+const sugVisible=()=>SUG.list.filter(x=>!SUG.dis.has(x.u)&&!S.fol[x.u]);
+const sugCard=x=>`<div class="xsc"><button class="xsx" data-a="sugx" data-i="${esc(x.u)}" aria-label="Dispensar">${ic('close')}</button><button class="xsav" data-a="prof" data-i="${esc(x.u)}" aria-label="Ver perfil">${av(x.u,96)}</button><b>${esc(x.name||x.u)}</b><small class="xsm">${x.mut.length?`<span class="xsmv">${x.mut.slice(0,3).map(u=>av(u,22)).join('')}</span>`:''}${x.n?x.n+' em comum':(x.back?'Segue você':'Sugestão para você')}</small><button class="xsf" data-a="fol" data-i="${esc(x.u)}">${x.back?'Seguir de volta':'Seguir'}</button></div>`;
+const sugHtml=()=>{const L=sugVisible().slice(0,12);return L.length?`<section class="xsg"><div class="xsgh"><b>Sugestões para você</b><span><button data-a="sugall">Ver tudo</button><button class="ib" data-a="sugmenu" aria-label="Mais">${ic('more')}</button></span></div><div class="xsgr">${L.map(sugCard).join('')}</div></section>`:''};
+{const o=V.home;V.home=function(){let h=o.apply(this,arguments);const s=sugHtml();if(!s)return h;const i=h.indexOf('</article>');return i<0?h+s:h.slice(0,i+10)+s+h.slice(i+10)}}
+A.sugx=u=>{SUG.dis.add(u);try{localStorage.setItem('vvsugd',JSON.stringify([...SUG.dis].slice(-200)))}catch(e){}R()};
+A.sugall=()=>sheet(()=>`<h3>Sugestões para você</h3>${sugVisible().length?sugVisible().map(x=>`<div class="xsrow"><button class="xsrav" data-a="prof" data-i="${esc(x.u)}">${av(x.u,52)}</button><div><b>${esc(x.name||x.u)}</b><small>${x.n?x.n+' em comum':(x.back?'Segue você':'Sugestão')}</small></div><button class="xsf" data-a="fol" data-i="${esc(x.u)}">${x.back?'Seguir de volta':'Seguir'}</button></div>`).join(''):'<p class="mu">Nenhuma sugestão agora.</p>'}`);
+A.sugmenu=()=>sheet(()=>`<h3>Sugestões</h3><button class="mr" data-a="sugref"><span>Atualizar sugestões</span></button><button class="mr" data-a="sugrst"><span>Mostrar de novo as dispensadas</span></button>`);
+A.sugref=()=>{shf=null;draw();SUG.loaded=0;loadSug(1)};
+A.sugrst=()=>{SUG.dis.clear();try{localStorage.removeItem('vvsugd')}catch(e){}shf=null;draw();R()};
+{const o=A.fol;A.fol=async function(){const r=await o.apply(this,arguments);try{R()}catch(e){}return r}}
+{const ob=boot;boot=async s=>{await ob(s);setTimeout(()=>loadSug(),1200)}}
+/* D) nova tela de criar: Post, Story e Reel (como no Instagram, no estilo do Veloversa) */
+const createOld=A.create,pickOld=A.pick;
+let XC=null;const XCM={st:null,facing:'environment',rec:null,chunks:[],t0:0,tm:null,flt:'none',fxOpen:0,torch:0,fl:0,down:0,hold:null};
+const XDB={db:null,async open(){if(this.db)return this.db;return this.db=await new Promise((ok,no)=>{try{const r=indexedDB.open('vvxc',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})},
+ async all(){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}catch(e){return[]}},
+ async put(x){try{const d=await this.open();d.transaction('f','readwrite').objectStore('f').put(x)}catch(e){}}};
+const xcFmt=s=>{s=Math.round(+s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function xcDur(url){return new Promise(ok=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;const t=setTimeout(()=>ok(0),4000);v.onloadedmetadata=()=>{clearTimeout(t);ok(v.duration||0)};v.onerror=()=>{clearTimeout(t);ok(0)};v.src=url})}
+async function xcAddFiles(fs,sel){const out=[];for(const f of fs){if(!f)continue;const vid=/^video\//.test(f.type||'')||/\.(mp4|mov|m4v|webm)$/i.test(f.name||'');if(!vid&&!/^image\//.test(f.type||''))continue;const url=URL.createObjectURL(f),dur=vid?await xcDur(url):0,it={id:'x'+Date.now()+Math.random().toString(36).slice(2,6),f,url,vid,dur,t:Date.now()};XC.items.unshift(it);out.push(it);if(f.size<6e7)XDB.put({id:it.id,blob:f,name:f.name||'',type:f.type||(vid?'video/mp4':'image/jpeg'),dur,t:it.t})}
+ if(sel&&out.length){if(XC.multi&&!out.some(o=>o.vid)){out.forEach(o=>{if(XC.sel.length<10&&!XC.sel.some(s=>s.vid))XC.sel.push(o)})}else XC.sel=[out[0]]}return out}
+async function xcOpen(mode){let e=document.getElementById('xcr');if(!e){e=document.createElement('div');e.id='xcr';document.body.appendChild(e)}e.hidden=false;window.__xcFilter=null;
+ XC={mode:mode||'post',back:'post',items:[],sel:[],multi:0};xcDraw();
+ const rec=await XDB.all();if(!XC)return;XC.items=rec.sort((a,b)=>b.t-a.t).slice(0,40).map(r=>({id:r.id,f:new File([r.blob],r.name||'midia',{type:r.type}),url:URL.createObjectURL(r.blob),vid:/^video\//.test(r.type||''),dur:r.dur||0,t:r.t}));xcDraw();if(XC.mode=='story')xcCamStart()}
+function xcHide(){xcCamStop();const e=document.getElementById('xcr');if(e){e.hidden=true;e.innerHTML=''}if(XC){XC.items.forEach(i=>{try{URL.revokeObjectURL(i.url)}catch(_){}})}XC=null}
+const xcModes=()=>`<div class="xcmodes">${[['post','POST'],['story','STORY'],['reel','REEL']].map(([k,l])=>`<button data-a="xcmode" data-i="${k}" class="${(XC.mode==k||(XC.mode=='cam'&&XC.back==k))?'on':''}">${l}</button>`).join('')}</div>`;
+function xcTile(x){const i=XC.sel.indexOf(x);return `<button class="xct ${i>=0?'on':''}" data-a="xcpick" data-i="${x.id}">${x.vid?`<video src="${x.url}#t=0.1" muted playsinline preload="metadata"></video><em>${xcFmt(x.dur)}</em>`:`<img src="${x.url}" alt="">`}${XC.multi?`<i class="xck">${i>=0?i+1:''}</i>`:''}</button>`}
+function xcGrid(m){const reel=m=='reel',L=XC.items.filter(x=>reel?x.vid:true),cur=XC.sel.filter(x=>L.includes(x)).slice(-1)[0];
+ return `<div class="xch"><button class="xcb" data-a="xcx" aria-label="Fechar">${ic('close')}</button><b>${reel?'Novo reel':'Novo post'}</b><button class="xcn ${XC.sel.length?'':'off'}" data-a="xcnext">Avançar</button></div>
+ ${reel?'':`<div class="xcpv">${cur?(cur.vid?`<video src="${cur.url}" muted loop autoplay playsinline></video>`:`<img src="${cur.url}" alt="">`):`<div class="xcem">${ic('image')}<span>Escolha fotos ou vídeos</span></div>`}</div>`}
+ <div class="xcbar"><span class="xcrec">Recentes ${ic('chevd')}</span><button class="xcp" data-a="xcmulti">${XC.multi?'Cancelar':`${ic('stack')} Selecionar`}</button></div>
+ <div class="xcg ${reel?'c3':'c4'}"><button class="xct cam" data-a="xccam">${ic('camera')}<small>Câmera</small></button><button class="xct gal" data-a="xcgal">${ic('image')}<small>Galeria</small></button>${L.map(xcTile).join('')}</div>
+ ${L.length?'':`<div class="xcmt">${reel?'Toque em Galeria para escolher um vídeo ou em Câmera para gravar.':'Toque em Galeria para escolher da sua biblioteca. O que você escolher fica aqui em Recentes.'}</div>`}`}
+const xcFx=()=>Object.keys(FLT);
+function xcCamHtml(){const story=XC.mode=='story',fx=xcFx();
+ return `<div class="xcam"><video id="xcvid" autoplay playsinline muted class="${XCM.facing=='user'?'mir':''}" style="filter:${FLT[XCM.flt]||'none'}"></video>
+ <div class="xcerr" hidden><span id="xcerrt"></span><button data-a="xcgal">Escolher da galeria</button></div>
+ <div class="xct1"><button class="xcb" data-a="xcx" aria-label="Fechar">${ic('close')}</button><span class="xctm" id="xctm" hidden>0:00</span>${XCM.torch?`<button class="xcb" data-a="xcflash" aria-label="Flash">${ic('sparkle')}</button>`:'<span style="width:44px"></span>'}</div>
+ <div class="xctools">${story?`<button data-a="xctext"><span>${ic('text')}</span>Criar</button>`:''}<button data-a="xcfxt" class="${XCM.fxOpen?'on':''}"><span>${ic('sparkle')}</span>Efeitos</button></div>
+ <div class="xcfx" id="xcfx" ${XCM.fxOpen?'':'hidden'}>${fx.map(k=>`<button data-a="xcflt" data-i="${k}" class="${XCM.flt==k?'on':''}">${esc(FLN[k]||k)}</button>`).join('')}</div>
+ <div class="xcshut"><button class="xcgl" data-a="xcgal" aria-label="Galeria">${XC.items[0]&&!XC.items[0].vid?`<img src="${XC.items[0].url}" alt="">`:ic('image')}</button><button class="xcsb" id="xcsh" aria-label="Capturar"><i></i></button><button class="xcflip" data-a="xcflip" aria-label="Virar câmera">${ic('rot')}</button></div></div>`}
+function xcDraw(){const e=document.getElementById('xcr');if(!e||!XC)return;const m=XC.mode,cam=m=='story'||m=='cam';e.className=XCM.rec?'rec':'';e.innerHTML=(cam?xcCamHtml():xcGrid(m))+xcModes();if(cam)xcAttach();const sh=document.getElementById('xcsh');if(sh){sh.addEventListener('pointerdown',xcShutDown);['pointerup','pointercancel','pointerleave'].forEach(t=>sh.addEventListener(t,xcShutUp))}}
+function xcAttach(){const v=document.getElementById('xcvid');if(v&&XCM.st){v.srcObject=XCM.st;v.play&&v.play().catch(()=>{})}}
+function xcCamErr(t){const e=document.querySelector('.xcerr'),s=document.getElementById('xcerrt');if(s)s.textContent=t;if(e)e.hidden=false}
+async function xcCamStart(){xcCamStop();const v=document.getElementById('xcvid');if(!v)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.isSecureContext){xcCamErr('Este navegador não consegue abrir a câmera aqui. Use a galeria.');return}
+ const base={facingMode:{ideal:XCM.facing},width:{ideal:1080},height:{ideal:1920}};
+ try{XCM.st=await navigator.mediaDevices.getUserMedia({video:base,audio:true})}catch(e1){try{XCM.st=await navigator.mediaDevices.getUserMedia({video:base,audio:false})}catch(e2){xcCamErr(e2&&e2.name=='NotAllowedError'?'Permita o acesso à câmera nas configurações do navegador.':'Não encontrei uma câmera neste aparelho.');return}}
+ if(!XC){xcCamStop();return}xcAttach();const tr=XCM.st.getVideoTracks()[0],cap=tr&&tr.getCapabilities?tr.getCapabilities():{};const had=XCM.torch;XCM.torch=!!cap.torch;if(had!==XCM.torch)xcDraw()}
+function xcCamStop(){try{if(XCM.rec&&XCM.rec.state!='inactive'){XCM.rec.onstop=null;XCM.rec.stop()}}catch(e){}XCM.rec=null;clearInterval(XCM.tm);if(XCM.st){XCM.st.getTracks().forEach(t=>t.stop());XCM.st=null}XCM.fl=0}
+function xcShutDown(e){e.preventDefault();XCM.down=Date.now();clearTimeout(XCM.hold);XCM.hold=setTimeout(()=>{xcRecStart()},320)}
+function xcShutUp(){clearTimeout(XCM.hold);if(!XCM.down)return;const d=Date.now()-XCM.down;XCM.down=0;if(XCM.rec)xcRecStop();else if(d<320)xcPhoto()}
+function xcPhoto(){const v=document.getElementById('xcvid');if(!v||!v.videoWidth)return toast('A câmera ainda não está pronta');const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{if(!b)return toast('Não consegui capturar');xcDeliver(new File([b],'foto-'+Date.now()+'.jpg',{type:'image/jpeg'}))},'image/jpeg',.92)}
+function xcRecStart(){if(!XCM.st||XCM.rec)return;const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!mt)return toast('Este navegador não grava vídeo');
+ XCM.chunks=[];let r;try{r=new MediaRecorder(XCM.st,{mimeType:mt})}catch(e){return toast('Não consegui iniciar a gravação')}
+ r.ondataavailable=e=>{if(e.data&&e.data.size)XCM.chunks.push(e.data)};r.onstop=()=>{const blob=new Blob(XCM.chunks,{type:mt.split(';')[0]});XCM.rec=null;clearInterval(XCM.tm);const e=document.getElementById('xcr');if(e)e.classList.remove('rec');const t=document.getElementById('xctm');if(t)t.hidden=true;if(blob.size>1000)xcDeliver(new File([blob],'video-'+Date.now()+'.'+(mt.includes('mp4')?'mp4':'webm'),{type:blob.type}))};
+ r.start(250);XCM.rec=r;XCM.t0=Date.now();const e=document.getElementById('xcr');if(e)e.classList.add('rec');const t=document.getElementById('xctm');if(t)t.hidden=false;const max=(XC&&XC.back=='reel')?90:30;
+ XCM.tm=setInterval(()=>{const s=(Date.now()-XCM.t0)/1000,t=document.getElementById('xctm');if(t)t.textContent=xcFmt(s);if(s>=max)xcRecStop()},250)}
+function xcRecStop(){try{if(XCM.rec&&XCM.rec.state!='inactive')XCM.rec.stop()}catch(e){}}
+async function xcDeliver(file){if(!XC)return;const dest=XC.mode=='story'?'story':XC.back,vid=/^video\//.test(file.type||'');await xcAddFiles([file],0);
+ if(dest=='story'){window.__xcFilter=XCM.flt!='none'?XCM.flt:null;xcHide();try{sgInputs();await sgOpenEditor([file])}catch(e){console.error(e);toast('Não foi possível abrir o editor')}return}
+ xcHide();createOld();CP.reel=dest=='reel'&&vid;await cpAddFiles([file])}
+A.create=()=>xcOpen('post');
+A.pick=function(k){if(k=='story')return xcOpen('story');return pickOld.apply(this,arguments)};
+A.xcx=()=>{if(!XC)return;if(XC.mode=='cam'){xcCamStop();XC.mode=XC.back;xcDraw();return}xcHide()};
+A.xcmode=m=>{if(!XC||XC.mode==m)return;xcCamStop();XCM.fxOpen=0;XC.mode=m;XC.sel=[];XC.multi=0;xcDraw();if(m=='story')xcCamStart()};
+A.xccam=()=>{if(!XC)return;XC.back=XC.mode;XC.mode='cam';xcDraw();xcCamStart()};
+A.xcmulti=()=>{if(!XC)return;XC.multi=!XC.multi;if(!XC.multi)XC.sel=XC.sel.slice(-1);xcDraw()};
+A.xcpick=id=>{if(!XC)return;const x=XC.items.find(i=>i.id==id);if(!x)return;const i=XC.sel.indexOf(x);
+ if(XC.multi&&XC.mode=='post'){if(i>=0)XC.sel.splice(i,1);else{if(x.vid||XC.sel.some(s=>s.vid))XC.sel=[x];else if(XC.sel.length<10)XC.sel.push(x);else toast('Máximo de 10 fotos')}}else XC.sel=[x];xcDraw()};
+A.xcgal=()=>{let f=document.getElementById('xcf');if(!f){f=document.createElement('input');f.type='file';f.id='xcf';f.accept='image/*,video/*';f.multiple=true;f.hidden=true;document.body.appendChild(f);
+ f.addEventListener('change',async()=>{const fs=[...f.files];f.value='';if(!fs.length||!XC)return;if(XC.mode=='story'||(XC.mode=='cam'&&XC.back=='story')){xcHide();try{sgInputs();await sgOpenEditor(fs.slice(0,1))}catch(e){toast('Não foi possível abrir o editor')}return}
+  if(XC.mode=='cam'){XC.mode=XC.back;xcCamStop()}await xcAddFiles(fs,1);xcDraw()})}
+ f.multiple=!!(XC&&XC.mode!='story'&&!(XC.mode=='cam'&&XC.back=='story'));f.click()};
+A.xcnext=async()=>{if(!XC||!XC.sel.length)return;const fs=XC.sel.map(x=>x.f),reel=XC.mode=='reel'&&/^video\//.test(fs[0].type||'');xcHide();createOld();CP.reel=reel;await cpAddFiles(fs)};
+A.xcflip=()=>{XCM.facing=XCM.facing=='user'?'environment':'user';xcDraw();xcCamStart()};
+A.xcflash=async()=>{const tr=XCM.st&&XCM.st.getVideoTracks()[0];if(!tr)return;XCM.fl=!XCM.fl;try{await tr.applyConstraints({advanced:[{torch:!!XCM.fl}]})}catch(e){XCM.fl=0;toast('Este aparelho não liga o flash aqui')}};
+A.xcfxt=()=>{XCM.fxOpen=!XCM.fxOpen;const f=document.getElementById('xcfx');if(f)f.hidden=!XCM.fxOpen;document.querySelectorAll('.xctools [data-a="xcfxt"]').forEach(b=>b.classList.toggle('on',!!XCM.fxOpen))};
+A.xcflt=k=>{XCM.flt=k;const v=document.getElementById('xcvid');if(v)v.style.filter=FLT[k]||'none';document.querySelectorAll('.xcfx button').forEach(b=>b.classList.toggle('on',b.dataset.i==k))};
+A.xctext=()=>{xcHide();A.sgtxt()};
+{const oe=openEditor;openEditor=function(kind){oe.apply(this,arguments);if(window.__xcFilter&&SE&&kind!='text'){SE.filter=window.__xcFilter;window.__xcFilter=null;try{seDraw()}catch(e){}}}}
 
 </script>
 <script>/* Rede de segurança: se após 10 s nada apareceu, mostra aviso em vez de tela branca */
