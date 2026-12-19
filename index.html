@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- VELOVERSA 8.5 · arquivo único · se você abriu este arquivo e vê esta linha, ele é a versão 8.5 -->
+<!-- VELOVERSA 8.6 · arquivo único · se você abriu este arquivo e vê esta linha, ele é a versão 8.6 -->
 <html lang="pt-BR" data-theme="dark">
 <head>
 <script>window.__lastErr='';window.addEventListener('error',function(e){window.__lastErr=(e.message||'erro')+(e.lineno?' (linha '+e.lineno+')':'')});window.addEventListener('unhandledrejection',function(e){var r=e.reason;window.__lastErr=String((r&&r.message)||r||'erro')})</script>
 <meta charset="utf-8">
-<meta name="app-version" content="8.5">
+<meta name="app-version" content="8.6">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VELOVERSA</title>
 <style>
@@ -117,7 +117,7 @@ nav .cr{background:linear-gradient(135deg,var(--ac),#3d8bff);box-shadow:0 6px 18
 <input type="file" id="fcv" accept="image/*" hidden>
 <input type="file" id="cpf" multiple accept="image/*,video/*" hidden>
 <script>
-const VER='8.5';
+const VER='8.6';
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',plus:'M12 5v14M5 12h14',send:'M22 3L9.5 13.5M22 3l-7 18-5.5-7.5L2 10z',user:'M12 3a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7',heart:'M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z',cm:'M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6A8 8 0 1121 12z',bm:'M6 3h12v18l-6-4-6 4z',reel:'M4 4h16v16H4zM10 9l5 3-5 3z',x:'M5 5l14 14M19 5L5 19',menu:'M4 6h16M4 12h16M4 18h16',back:'M15 5l-7 7 7 7',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',feed:'M4 4h16v7H4zM4 14h16v6H4z',rep:'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3'};
 const ic=(n,f)=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
@@ -636,7 +636,7 @@ A.sx=()=>{$('#sv').hidden=true;clearTimeout(tm);R()};
 A.sprof=u=>{A.sx();A.prof(u)};
 A.smute=()=>{const v=$('#svv');if(!v)return;v.muted=!v.muted;$('#smb').innerHTML=ic(v.muted?'voloff':'vol')};
 A.ssend=async()=>{const o=$('#sv'),i=$('#sri');if(!i||!o._s)return;const v=i.value.trim();if(!v)return;i.value='';await dmTo(o._s[0],'↪ Resposta ao story: '+v)};
-A.slike=async()=>{const o=$('#sv');if(!o._s)return;const b=o.querySelector('.stb');b.insertAdjacentHTML('beforeend','<b class="bh" style="left:calc(50% - 3rem);top:40%">♥</b>');setTimeout(()=>{const h=b.querySelector('.bh');h&&h.remove()},800);await dmTo(o._s[0],'❤️')};
+A.slike=async()=>{const o=$('#sv');if(!o._s)return;const b=o.querySelector('.stb');b.insertAdjacentHTML('beforeend','<b class="bh" style="left:calc(50% - 3rem);top:40%">♥</b>');setTimeout(()=>{const h=b.querySelector('.bh');h&&h.remove()},800);await dmTo(o._s[0],'↪ Reagiu ao story: ❤️')};
 
 // ---------- Mensagens: busca, prévia e horário ----------
 let MQ='';const lastT=u=>{const m=S.chats[u];return m&&m.length&&m[m.length-1].t||0};
@@ -831,7 +831,7 @@ A.stgo=c=>{pend={kind:'story',close:c=='c'?1:0};const f=$('#fi');f.multiple=fals
 A.svw=async id=>{pauseSt();const{data,error}=await sb.from('story_views').select('created_at,viewer:profiles!story_views_viewer_id_fkey(username)').eq('story_id',id).order('created_at',{ascending:false});
  sheet(()=>`<h3>Visualizações${data?' ('+data.length+')':''}</h3>${error?'<p class="mu">Falta rodar o SQL (etapa 2).</p>':(data||[]).length?data.filter(v=>v.viewer).map(v=>`<div class="li">${av(v.viewer.username,40)}<div><b>${esc(v.viewer.username)}</b><p class="mu">${ago(+new Date(v.created_at))}</p></div></div>`).join(''):'<p class="mu">Ninguém viu ainda.</p>'}`)};
 // Reações rápidas
-A.srx=async e=>{const o=$('#sv');if(!o._s)return;const b=o.querySelector('.stb');b.insertAdjacentHTML('beforeend',`<b class="bh" style="left:calc(50% - 2rem);top:40%;font-size:4rem">${e}</b>`);setTimeout(()=>{const h=b.querySelector('.bh');h&&h.remove()},800);await dmTo(o._s[0],e)};
+A.srx=async e=>{const o=$('#sv');if(!o._s)return;const b=o.querySelector('.stb');b.insertAdjacentHTML('beforeend',`<b class="bh" style="left:calc(50% - 2rem);top:40%;font-size:4rem">${e}</b>`);setTimeout(()=>{const h=b.querySelector('.bh');h&&h.remove()},800);await dmTo(o._s[0],'↪ Reagiu ao story: '+e)};
 // Amigos próximos
 async function loadCF(){const{data,error}=await sb.from('close_friends').select('friend_id');if(error){CFOK=0;return}CFOK=1;CF=new Set((data||[]).map(r=>r.friend_id))}
 async function listFollowers(id){const{data}=await sb.from('follows').select('follower:profiles!follows_follower_fkey(id,username)').eq('following',id).eq('status','ok');return(data||[]).map(r=>r.follower).filter(Boolean)}
@@ -2423,7 +2423,7 @@ A.bndel=async()=>{bnSync();shf=null;draw();if(!ME||!S.me.bn)return;if(!confirm('
 
 /* Reels: aviso de versão e render */
 try{render()}catch(e){console.error(e)}
-setTimeout(()=>{try{toast('VELOVERSA v8.5 carregado')}catch(e){}},1200);
+setTimeout(()=>{try{toast('VELOVERSA v8.6 carregado')}catch(e){}},1200);
 
 </script>
 <script>
@@ -2909,7 +2909,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 @media(max-width:360px){#hd{gap:8px!important;padding-left:12px!important;padding-right:12px!important}#hd .logo{font-size:.88rem!important;letter-spacing:.12em!important;min-width:0;gap:6px}#hd .logo svg{width:22px;height:22px}#hd .ib{width:36px!important;height:36px!important}}
 .xnov{margin:6px 0 14px;padding:0;list-style:none}.xnov li{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;margin:7px 0;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);line-height:1.3;font-size:.9rem}
 .xnov li b{display:block;font-size:.95rem;margin-bottom:2px}.xnov li span.n{flex:none;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);font-size:1.05rem}`;document.head.appendChild(st)}
-const NOVID=[['🧭','Barra de 5 botões','Início, Explorar, Reels, Caixa e Perfil. O “+” saiu da barra e continua no topo das telas.'],['📸','Nova tela de criar','Post, Story e Reel como no Instagram: galeria, câmera ao vivo, efeitos e gravação segurando o botão.'],['👥','Compartilhar com pessoas','Grade de pessoas com busca, mensagem opcional e atalhos: story, WhatsApp, compartilhar e copiar link.'],['✨','Sugestões para você','Carrossel no feed com seguidores em comum e botão Seguir de volta.']];
+const NOVID=[['📷','Câmera no chat','O botão de câmera agora abre a câmera do app: toque para foto, segure para vídeo.'],['❤️','Reação a story com contexto','Quando alguém reage ao seu story, aparece “Reagiu ao seu story” junto do emoji.'],['⬇️','Botão de descer','Só aparece quando você sobe na conversa; some quando está no fim.'],['🧭','Barra de 5 botões','Início, Explorar, Reels, Caixa e Perfil.']];
 function showNovidades(){try{if(!ME||typeof sheet!='function')return;sheet(()=>`<h3>Novidades · v${esc(VER)}</h3><ul class="xnov">${NOVID.map(([e,t,d])=>`<li><span class="n">${e}</span><div><b>${esc(t)}</b>${esc(d)}</div></li>`).join('')}</ul><button class="bt" data-a="novok">Entendi</button>`)}catch(e){}}
 A.novok=()=>{shf=null;try{draw()}catch(e){}};
 {const ob=boot;boot=async s=>{await ob(s);try{if(localStorage.getItem('vvseen')!==VER){localStorage.setItem('vvseen',VER);setTimeout(showNovidades,1600)}}catch(e){}}}
@@ -3093,7 +3093,7 @@ async function xcOpen(mode){let e=document.getElementById('xcr');if(!e){e=docume
  XC={mode:mode||'post',back:'post',items:[],sel:[],multi:0};xcDraw();
  const rec=await XDB.all();if(!XC)return;XC.items=rec.sort((a,b)=>b.t-a.t).slice(0,40).map(r=>({id:r.id,f:new File([r.blob],r.name||'midia',{type:r.type}),url:URL.createObjectURL(r.blob),vid:/^video\//.test(r.type||''),dur:r.dur||0,t:r.t}));xcDraw();if(XC.mode=='story')xcCamStart()}
 function xcHide(){xcCamStop();const e=document.getElementById('xcr');if(e){e.hidden=true;e.innerHTML=''}if(XC){XC.items.forEach(i=>{try{URL.revokeObjectURL(i.url)}catch(_){}})}XC=null}
-const xcModes=()=>`<div class="xcmodes">${[['post','POST'],['story','STORY'],['reel','REEL']].map(([k,l])=>`<button data-a="xcmode" data-i="${k}" class="${(XC.mode==k||(XC.mode=='cam'&&XC.back==k))?'on':''}">${l}</button>`).join('')}</div>`;
+const xcModes=()=>(XC&&XC.mode=='cam'&&XC.back=='chat')?'':`<div class="xcmodes">${[['post','POST'],['story','STORY'],['reel','REEL']].map(([k,l])=>`<button data-a="xcmode" data-i="${k}" class="${(XC.mode==k||(XC.mode=='cam'&&XC.back==k))?'on':''}">${l}</button>`).join('')}</div>`;
 function xcTile(x){const i=XC.sel.indexOf(x);return `<button class="xct ${i>=0?'on':''}" data-a="xcpick" data-i="${x.id}">${x.vid?`<video src="${x.url}#t=0.1" muted playsinline preload="metadata"></video><em>${xcFmt(x.dur)}</em>`:`<img src="${x.url}" alt="">`}${XC.multi?`<i class="xck">${i>=0?i+1:''}</i>`:''}</button>`}
 function xcGrid(m){const reel=m=='reel',L=XC.items.filter(x=>reel?x.vid:true),cur=XC.sel.filter(x=>L.includes(x)).slice(-1)[0];
  return `<div class="xch"><button class="xcb" data-a="xcx" aria-label="Fechar">${ic('close')}</button><b>${reel?'Novo reel':'Novo post'}</b><button class="xcn ${XC.sel.length?'':'off'}" data-a="xcnext">Avançar</button></div>
@@ -3128,18 +3128,20 @@ function xcRecStart(){if(!XCM.st||XCM.rec)return;const mt=['video/mp4;codecs=avc
  XCM.tm=setInterval(()=>{const s=(Date.now()-XCM.t0)/1000,t=document.getElementById('xctm');if(t)t.textContent=xcFmt(s);if(s>=max)xcRecStop()},250)}
 function xcRecStop(){try{if(XCM.rec&&XCM.rec.state!='inactive')XCM.rec.stop()}catch(e){}}
 async function xcDeliver(file){if(!XC)return;const dest=XC.mode=='story'?'story':XC.back,vid=/^video\//.test(file.type||'');await xcAddFiles([file],0);
+ if(dest=='chat'){xcHide();chatSendFile(file);return}
  if(dest=='story'){window.__xcFilter=XCM.flt!='none'?XCM.flt:null;xcHide();try{sgInputs();await sgOpenEditor([file])}catch(e){console.error(e);toast('Não foi possível abrir o editor')}return}
  xcHide();createOld();CP.reel=dest=='reel'&&vid;await cpAddFiles([file])}
 A.create=()=>xcOpen('post');
 A.pick=function(k){if(k=='story')return xcOpen('story');return pickOld.apply(this,arguments)};
-A.xcx=()=>{if(!XC)return;if(XC.mode=='cam'){xcCamStop();XC.mode=XC.back;xcDraw();return}xcHide()};
+A.xcx=()=>{if(!XC)return;if(XC.mode=='cam'&&XC.back=='chat'){xcHide();return}if(XC.mode=='cam'){xcCamStop();XC.mode=XC.back;xcDraw();return}xcHide()};
 A.xcmode=m=>{if(!XC||XC.mode==m)return;xcCamStop();XCM.fxOpen=0;XC.mode=m;XC.sel=[];XC.multi=0;xcDraw();if(m=='story')xcCamStart()};
 A.xccam=()=>{if(!XC)return;XC.back=XC.mode;XC.mode='cam';xcDraw();xcCamStart()};
 A.xcmulti=()=>{if(!XC)return;XC.multi=!XC.multi;if(!XC.multi)XC.sel=XC.sel.slice(-1);xcDraw()};
 A.xcpick=id=>{if(!XC)return;const x=XC.items.find(i=>i.id==id);if(!x)return;const i=XC.sel.indexOf(x);
  if(XC.multi&&XC.mode=='post'){if(i>=0)XC.sel.splice(i,1);else{if(x.vid||XC.sel.some(s=>s.vid))XC.sel=[x];else if(XC.sel.length<10)XC.sel.push(x);else toast('Máximo de 10 fotos')}}else XC.sel=[x];xcDraw()};
 A.xcgal=()=>{let f=document.getElementById('xcf');if(!f){f=document.createElement('input');f.type='file';f.id='xcf';f.accept='image/*,video/*';f.multiple=true;f.hidden=true;document.body.appendChild(f);
- f.addEventListener('change',async()=>{const fs=[...f.files];f.value='';if(!fs.length||!XC)return;if(XC.mode=='story'||(XC.mode=='cam'&&XC.back=='story')){xcHide();try{sgInputs();await sgOpenEditor(fs.slice(0,1))}catch(e){toast('Não foi possível abrir o editor')}return}
+ f.addEventListener('change',async()=>{const fs=[...f.files];f.value='';if(!fs.length||!XC)return;if(XC.mode=='cam'&&XC.back=='chat'){const f1=fs[0];xcHide();chatSendFile(f1);return}
+  if(XC.mode=='story'||(XC.mode=='cam'&&XC.back=='story')){xcHide();try{sgInputs();await sgOpenEditor(fs.slice(0,1))}catch(e){toast('Não foi possível abrir o editor')}return}
   if(XC.mode=='cam'){XC.mode=XC.back;xcCamStop()}await xcAddFiles(fs,1);xcDraw()})}
  f.multiple=!!(XC&&XC.mode!='story'&&!(XC.mode=='cam'&&XC.back=='story'));f.click()};
 A.xcnext=async()=>{if(!XC||!XC.sel.length)return;const fs=XC.sel.map(x=>x.f),reel=XC.mode=='reel'&&/^video\//.test(fs[0].type||'');xcHide();createOld();CP.reel=reel;await cpAddFiles(fs)};
@@ -3149,6 +3151,34 @@ A.xcfxt=()=>{XCM.fxOpen=!XCM.fxOpen;const f=document.getElementById('xcfx');if(f
 A.xcflt=k=>{XCM.flt=k;const v=document.getElementById('xcvid');if(v)v.style.filter=FLT[k]||'none';document.querySelectorAll('.xcfx button').forEach(b=>b.classList.toggle('on',b.dataset.i==k))};
 A.xctext=()=>{xcHide();A.sgtxt()};
 {const oe=openEditor;openEditor=function(kind){oe.apply(this,arguments);if(window.__xcFilter&&SE&&kind!='text'){SE.filter=window.__xcFilter;window.__xcFilter=null;try{seDraw()}catch(e){}}}}
+
+</script>
+<script>
+/* ===== VERSÃO 8.6 · reação a story com contexto, botão de descer só quando precisa, câmera no chat ===== */
+{const st=document.createElement('style');st.id='v86css';st.textContent=`/* ===== 8.6 · reação a story, botão de descer e câmera do chat ===== */
+#cdown[hidden]{display:none!important}
+#cdown{transition:opacity .2s}
+.cv #cdown{background:rgba(14,16,44,.6)!important;border:1px solid rgba(255,255,255,.25)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff!important}
+.cbar [data-a="mcam"]{padding:0!important;display:flex!important;align-items:center;justify-content:center}
+.cbar [data-a="mcam"] svg{width:22px!important;height:22px!important;min-width:22px;flex:none}
+.cv .mrow .mb:has(.xsr){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.xsr{display:flex;flex-direction:column;gap:2px;color:#fff}
+.xsr small{opacity:.78;font-size:.72rem}
+.xsr i{font-style:normal;font-size:3rem;line-height:1.1}
+.mrow.me .xsr{align-items:flex-end}
+`;document.head.appendChild(st)}
+/* 1) reação a story: aparece "Reagiu ao story" junto do emoji */
+{const o=mBody;mBody=function(k,m){const x=(m&&m.x)||'',r=x.match(/^↪ Reagiu ao story: ([\s\S]+)$/);if(r)return `<span class="xsr"><small>${m.m?'Você reagiu ao story':'Reagiu ao seu story'}</small><i>${esc(r[1])}</i></span>`;return o(k,m)}}
+{const o=prevOf;prevOf=m=>{const x=(m&&m.x)||'',r=x.match(/^↪ Reagiu ao story: ([\s\S]+)$/);if(r)return (m.m?'Você reagiu ao story: ':'Reagiu ao seu story: ')+r[1];return o(m)}}
+/* 2) botão de descer: só aparece quando a conversa está longe do fim */
+function cdownUpdate(){const m=document.getElementById('msgs'),b=document.getElementById('cdown');if(!m||!b)return;b.hidden=(m.scrollHeight-m.scrollTop-m.clientHeight)<160}
+document.addEventListener('scroll',e=>{if(e.target&&e.target.id=='msgs')cdownUpdate()},true);
+new MutationObserver(()=>{if(document.getElementById('cdown'))cdownUpdate()}).observe(document.body,{childList:true,subtree:true});
+setInterval(()=>{if(document.getElementById('cdown'))cdownUpdate()},600);
+/* 3) botão de câmera do chat: abre a câmera do app e manda a foto/vídeo na conversa */
+function chatSendFile(file){const inp=document.getElementById('mf2');if(!inp)return toast('Abra uma conversa primeiro');try{const dt=new DataTransfer();dt.items.add(file);inp.files=dt.files}catch(e){return toast('Este navegador não permite enviar daqui')}inp.dispatchEvent(new Event('change',{bubbles:true}))}
+async function xcOpenChat(){let e=document.getElementById('xcr');if(!e){e=document.createElement('div');e.id='xcr';document.body.appendChild(e)}e.hidden=false;window.__xcFilter=null;XC={mode:'cam',back:'chat',items:[],sel:[],multi:0};xcDraw();xcCamStart()}
+A.mcam=()=>{if(typeof xcOpenChat=='function')xcOpenChat()};
 
 </script>
 <script>/* Rede de segurança: se após 10 s nada apareceu, mostra aviso em vez de tela branca */
